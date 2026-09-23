@@ -1,0 +1,30 @@
+# Ping Pong URLs (ppu) configuration.
+#
+# `default` is used whenever no rule below matches an incoming URL/URI.
+# Each rule is tried top to bottom; the first enabled rule whose `pattern`
+# matches the URL wins. Patterns are glob-style (*, ?, [abc]) matched
+# against the *entire* URL/URI, e.g. "*youtube.com*" or "steam://*".
+#
+# `command` is the executable to launch. `args` is the argument list passed
+# to it; "%u" is replaced with the URL. If "%u" doesn't appear anywhere in
+# args, the URL is appended as the last argument. If args is empty, the URL
+# is passed as the sole argument.
+
+[default]
+name = "Default browser"
+command = "firefox"
+args = ["%u"]
+
+[[rules]]
+name = "Steam links -> Steam app"
+pattern = "*.steampowered.com/*"
+command = "steam"
+args = ["steam://openurl/%u"]
+enabled = true
+
+[[rules]]
+name = "YouTube -> Chrome"
+pattern = "*youtube.com*"
+command = "google-chrome-stable"
+args = ["%u"]
+enabled = false

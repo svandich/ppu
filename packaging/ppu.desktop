@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ping Pong URLs
+GenericName=Web Browser
+Comment=Routes links and app-scheme URIs to the right browser or app
+Exec=ppu %u
+Terminal=false
+Icon=ppu
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/steam;
+NoDisplay=false

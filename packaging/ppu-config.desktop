@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ping Pong URLs Settings
+Comment=Edit ppu's browser/app routing rules (terminal UI)
+Exec=ppu edit
+Terminal=true
+Icon=ppu
+Categories=Settings;Network;
+NoDisplay=false

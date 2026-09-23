@@ -1,0 +1,5 @@
+/target
+/pkg
+*.pkg.tar.*
+*.swp
+.DS_Store
