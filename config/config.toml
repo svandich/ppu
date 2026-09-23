@@ -16,8 +16,29 @@ command = "firefox"
 args = ["%u"]
 
 [[rules]]
-name = "Steam links -> Steam app"
+name = "Steam URIs -> Steam app"
+pattern = "steam://*"
+command = "steam"
+args = ["%u"]
+enabled = true
+
+[[rules]]
+name = "Steam Link URIs -> Steam app"
+pattern = "steamlink://*"
+command = "steam"
+args = ["%u"]
+enabled = true
+
+[[rules]]
+name = "Steam store links -> Steam app"
 pattern = "*.steampowered.com/*"
+command = "steam"
+args = ["steam://openurl/%u"]
+enabled = true
+
+[[rules]]
+name = "Steam community links -> Steam app"
+pattern = "*steamcommunity.com/*"
 command = "steam"
 args = ["steam://openurl/%u"]
 enabled = true

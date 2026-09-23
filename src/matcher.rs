@@ -95,4 +95,18 @@ mod tests {
         let action = find_action(&config, "https://example.com");
         assert_eq!(action.command, "firefox");
     }
+
+    #[test]
+    fn bundled_config_routes_steam_to_steam_app() {
+        let config: Config = toml::from_str(include_str!("../config/config.toml")).unwrap();
+
+        for url in [
+            "steam://run/440",
+            "steamlink://open",
+            "https://store.steampowered.com/app/440",
+            "https://steamcommunity.com/id/someone",
+        ] {
+            assert_eq!(find_action(&config, url).command, "steam", "{url}");
+        }
+    }
 }
