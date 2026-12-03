@@ -4,7 +4,7 @@
 # yet). Run from the repo root:
 #   makepkg -si
 pkgname=ppu
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Ping Pong URLs - route links and app-scheme URIs to the right browser or app"
 arch=('x86_64')

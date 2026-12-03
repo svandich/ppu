@@ -43,6 +43,20 @@ enabled = true
 ```
 
 - `pattern` supports `*`, `?`, and `[...]` glob wildcards.
+- Add `regex = true` to a rule to write its `pattern` as a regular
+  expression instead ([`regex` crate syntax](https://docs.rs/regex)). It's
+  still matched against the whole URL, as if wrapped in `^(?:...)$`:
+
+  ```toml
+  [[rules]]
+  name = "Local dev servers"
+  pattern = 'http://localhost(:\d+)?([/?#].*)?'
+  regex = true
+  command = "firefox"
+  args = ["%u"]
+  ```
+
+  Use single-quoted TOML strings for regexes so backslashes stay literal.
 - `%u` in `args` is replaced with the URL; if omitted, the URL is appended
   as the last argument.
 - Rules are evaluated in order — reorder them in the TUI to control

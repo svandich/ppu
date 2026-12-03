@@ -10,6 +10,10 @@ fn default_true() -> bool {
     true
 }
 
+fn is_false(b: &bool) -> bool {
+    !b
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Rule {
     pub name: String,
@@ -19,6 +23,11 @@ pub struct Rule {
     pub args: Vec<String>,
     #[serde(default = "default_true")]
     pub enabled: bool,
+    /// Treat `pattern` as a regex (matched against the whole URL) instead
+    /// of a glob. Omitted from saved configs when false, so glob rules stay
+    /// as they were.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub regex: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

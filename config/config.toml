@@ -4,6 +4,8 @@
 # Each rule is tried top to bottom; the first enabled rule whose `pattern`
 # matches the URL wins. Patterns are glob-style (*, ?, [abc]) matched
 # against the *entire* URL/URI, e.g. "*youtube.com*" or "steam://*".
+# Add `regex = true` to a rule to use a regular expression instead, still
+# matched against the entire URL, e.g. pattern = 'https?://localhost(:\d+)?(/.*)?'
 #
 # `command` is the executable to launch. `args` is the argument list passed
 # to it; "%u" is replaced with the URL. If "%u" doesn't appear anywhere in

@@ -36,8 +36,10 @@ Small binary crate, one module per concern, wired together in `src/main.rs` via 
   that file is both the shipped default and the dev fixture, keep them in sync). `import`/`export`
   operate on arbitrary paths and are used by both the CLI subcommands and the TUI.
 - `matcher.rs` — `find_action(config, url)`: walks `config.rules` top-to-bottom, skips disabled
-  rules, and returns the first rule whose glob `pattern` (via the `glob` crate) matches the whole
-  URL/URI; a rule with an invalid pattern is skipped with a stderr warning rather than erroring.
+  rules, and returns the first rule whose `pattern` matches the whole URL/URI — as a glob (via the
+  `glob` crate) by default, or as a regex anchored as `^(?:pattern)$` when the rule has
+  `regex = true` (serialized only when true, so glob-only configs are unchanged on save); a rule
+  with an invalid pattern is skipped with a stderr warning rather than erroring.
   Falls back to `config.default`. This is the one module with unit tests.
 - `action.rs` — `Action { command, args }::execute()`: substitutes `%u` in `args` with the URL (or
   appends the URL if no `%u` placeholder is present), then `Command::spawn()`s it. This is what

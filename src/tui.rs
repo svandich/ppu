@@ -58,10 +58,11 @@ impl Form {
             rule.command.clone(),
             args_to_string(&rule.args),
             if rule.enabled { "yes".into() } else { "no".into() },
+            if rule.regex { "yes".into() } else { "no".into() },
         ];
         Self {
             title: "Rule",
-            labels: vec!["Name", "Pattern", "Command", "Args (%u = URL)", "Enabled (space)"],
+            labels: vec!["Name", "Pattern", "Command", "Args (%u = URL)", "Enabled (space)", "Regex (space)"],
             cursor: values[0].chars().count(),
             values,
             active: 0,
@@ -78,6 +79,7 @@ impl Form {
                 command: String::new(),
                 args: vec!["%u".into()],
                 enabled: true,
+                regex: false,
             },
         )
     }
@@ -609,6 +611,7 @@ impl App {
                     command: form.values[2].clone(),
                     args: string_to_args(&form.values[3]),
                     enabled: form.values[4] == "yes",
+                    regex: form.values[5] == "yes",
                 };
                 match index {
                     Some(i) => self.config.rules[i] = rule,
@@ -719,7 +722,11 @@ impl App {
                 Row::new(vec![
                     Cell::from(if r.enabled { "✓" } else { " " }),
                     Cell::from(r.name.clone()),
-                    Cell::from(r.pattern.clone()),
+                    Cell::from(if r.regex {
+                        format!("/{}/", r.pattern)
+                    } else {
+                        r.pattern.clone()
+                    }),
                     Cell::from(r.command.clone()),
                     Cell::from(args_to_string(&r.args)),
                 ])
@@ -811,6 +818,7 @@ mod tests {
             command: command.into(),
             args: args.iter().map(|a| a.to_string()).collect(),
             enabled: true,
+            regex: false,
         }
     }
 

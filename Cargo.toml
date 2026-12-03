@@ -1,6 +1,6 @@
 [package]
 name = "ppu"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Ping Pong URLs - route links and app-scheme URIs to the right browser or app"
 license = "MIT OR Apache-2.0"
@@ -16,6 +16,7 @@ crossterm = "0.29"
 serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 glob = "0.3"
+regex = "1"
 clap = { version = "4", features = ["derive"] }
 dirs = "5"
 anyhow = "1"
