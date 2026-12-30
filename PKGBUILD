@@ -5,12 +5,12 @@
 #   makepkg -si
 pkgname=ppu
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Ping Pong URLs - route links and app-scheme URIs to the right browser or app"
 arch=('x86_64')
 url="https://github.com/svandich/ppu"
 license=('MIT OR Apache-2.0')
-depends=('gcc-libs' 'glibc' 'xdg-utils')
+depends=('glibc' 'libgcc' 'xdg-utils')
 makedepends=('cargo')
 source=()
 sha256sums=()
